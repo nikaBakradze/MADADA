@@ -4,7 +4,7 @@ MADADA is a private, invitation-only, desktop browser-based 3D multiplayer open-
 
 ## Current status
 
-This repository now has a local monorepo foundation: a React/Vite page with a small Babylon.js WebGL 2 validation scene, a loopback-only Node.js/Colyseus development server with a health endpoint and empty development room, shared TypeScript contracts, and the root quality scripts. The scene is test geometry, not the game world. Production gameplay, multiplayer synchronization, authentication, persistence, assets, and CI are not implemented.
+This repository now has a local monorepo foundation: a React/Vite page with a small Babylon.js WebGL 2 validation scene, a loopback-only Node.js/Colyseus development server with a health endpoint and empty development room, shared TypeScript contracts, root quality scripts, and a GitHub Actions CI workflow. The scene is test geometry, not the game world. Production gameplay, multiplayer synchronization, authentication, persistence, and assets are not implemented. Remote CI verification is pending.
 
 ## Technology
 
@@ -88,10 +88,14 @@ npm run lint
 npm run format:check
 npm run test
 npm run build
-npm audit
+npm audit --audit-level=high
 ```
 
 The initial tests cover shared application/health contracts and the server health response over HTTP. These checks do not prove that a browser rendered WebGL successfully; verify the scene in a desktop browser as described below.
+
+## Continuous integration
+
+The `MADADA CI` workflow validates pull requests and pushes targeting `develop` or `main`, and can also be started manually. It uses the pinned Node.js and npm versions and runs the repository checks. See [docs/ci.md](docs/ci.md) for workflow details and required status-check setup. Remote CI is not considered verified until the first GitHub Actions run completes successfully.
 
 ## Browser and server checks
 
