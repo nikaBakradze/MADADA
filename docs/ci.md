@@ -16,6 +16,12 @@ The workflow runs for:
 
 There are no path filters, so documentation-only pull requests receive the same check. Pull request titles, branch names, and other user-controlled metadata are not passed to shell commands.
 
+## Initial pull request verification
+
+GitHub Actions Run #1 for PR #3 ran on commit [`d0d630de914b451cb7d4e112f9fc7b619bbd40ea`](https://github.com/nikaBakradze/MADADA/commit/d0d630de914b451cb7d4e112f9fc7b619bbd40ea). The [run summary](https://github.com/nikaBakradze/MADADA/actions/runs/50880590931) reports success, and the [Validate job](https://github.com/nikaBakradze/MADADA/actions/runs/50880590931/job/157050860310) completed successfully in 33 seconds. Developer B's independent review reports successful conclusions for all required workflow steps. Raw execution logs were not independently inspected for this documentation update.
+
+This result applies to the tested PR revision only; it does not mean later commits have passed CI. Verification of the push-triggered run after merge to `develop` remains pending.
+
 ## Runner and pinned tools
 
 The job uses the standard GitHub-hosted `ubuntu-24.04` runner. This is an explicitly identified Ubuntu image and is available as a free standard runner for public repositories. The image receives regular updates, so its patch release can change while the Ubuntu 24.04 label stays fixed.
@@ -58,20 +64,17 @@ The audit step fails for high or critical vulnerabilities. It does not automatic
 
 ## Required status check
 
-The expected check is the `Validate` job in the `MADADA CI` workflow. After the first successful remote run, open the completed run and inspect the pull request's **Checks** tab to see the exact check name GitHub reports. Use that observed check when the repository owner configures the existing branch ruleset. Do not assume the display string before the first run and do not enable the requirement until the check has run successfully on `develop`.
+The initial PR run reported the `Validate` job in the `MADADA CI` workflow. Required status checks have not yet been activated or tested. After the push-triggered run on `develop` succeeds, the repository owner should verify the exact check name and source in GitHub, then configure that observed check in the existing branch ruleset. A successful PR run alone does not verify the post-merge `develop` run or branch protection behavior.
 
-Manual activation sequence:
+Remaining activation sequence:
 
-1. Create a pull request containing the workflow and documentation.
-2. Wait for the first successful GitHub Actions execution.
-3. Verify the actual check name in the pull request's **Checks** tab.
-4. Obtain Developer B approval.
-5. Merge the CI implementation into `develop` through the human-reviewed process.
-6. Verify the workflow also succeeds on `develop`.
-7. The repository owner enables the verified required status check in the existing branch ruleset.
-8. Verify branch protection behavior using a controlled test pull request.
+1. Complete human review and merge PR #3 to `develop`.
+2. Verify that the push-triggered workflow succeeds on `develop`.
+3. Confirm the actual `Validate` check name and source in GitHub.
+4. The repository owner enables the verified required status check in the existing branch ruleset.
+5. Verify branch protection behavior using a controlled test pull request.
 
-Do not modify branch protection or rulesets as part of this implementation. Remote CI cannot be considered verified until an actual GitHub Actions run has completed.
+Do not modify branch protection or rulesets as part of this implementation. Remote verification is complete only for the initial PR revision above; post-merge verification and required-check behavior remain pending.
 
 ## Troubleshooting
 
@@ -85,8 +88,9 @@ Do not modify branch protection or rulesets as part of this implementation. Remo
 
 ## Known limitations
 
-- Remote Ubuntu execution has not been verified until the first GitHub Actions run completes.
+- Only the initial PR run for commit `d0d630de914b451cb7d4e112f9fc7b619bbd40ea` has been verified. Post-merge `develop` execution and required-check behavior remain pending.
 - CI does not exercise WebGL rendering, browser behavior, seven-player room capacity, or human smoke tests.
 - The `ubuntu-24.04` runner label identifies the OS release, not a fixed runner image patch version.
 - npm's install-script policy may block optional native acceleration scripts. A local Windows build does not prove that a clean Linux install behaves identically.
+- Developer B reported that the exact `npm run format:check` command failed on 35 files in the Windows environment because of a CRLF/LF discrepancy. A diagnostic using automatic EOL handling passed, and the Linux CI formatting step passed in the initial PR run. Keep the required formatting check unchanged; a permanent cross-platform line-ending policy is deferred to P1.10.
 - The workflow does not include `merge_group`; if a merge queue is enabled later, add and verify the corresponding trigger before requiring this check for queued merges.

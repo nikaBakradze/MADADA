@@ -4,7 +4,7 @@ MADADA is a private, invitation-only, desktop browser-based 3D multiplayer open-
 
 ## Current status
 
-This repository now has a local monorepo foundation: a React/Vite page with a small Babylon.js WebGL 2 validation scene, a loopback-only Node.js/Colyseus development server with a health endpoint and empty development room, shared TypeScript contracts, root quality scripts, and a GitHub Actions CI workflow. The scene is test geometry, not the game world. Production gameplay, multiplayer synchronization, authentication, persistence, and assets are not implemented. Remote CI verification is pending.
+This repository now has a local monorepo foundation: a React/Vite page with a small Babylon.js WebGL 2 validation scene, a loopback-only Node.js/Colyseus development server with a health endpoint and empty development room, shared TypeScript contracts, root quality scripts, and a GitHub Actions CI workflow. The scene is test geometry, not the game world. Production gameplay, multiplayer synchronization, authentication, persistence, and assets are not implemented. The initial CI run for the P1.9 pull request succeeded; post-merge verification on `develop` and required-check activation remain pending.
 
 ## Technology
 
@@ -95,7 +95,7 @@ The initial tests cover shared application/health contracts and the server healt
 
 ## Continuous integration
 
-The `MADADA CI` workflow validates pull requests and pushes targeting `develop` or `main`, and can also be started manually. It uses the pinned Node.js and npm versions and runs the repository checks. See [docs/ci.md](docs/ci.md) for workflow details and required status-check setup. Remote CI is not considered verified until the first GitHub Actions run completes successfully.
+The `MADADA CI` workflow validates pull requests and pushes targeting `develop` or `main`, and can also be started manually. GitHub Actions Run #1 for PR #3 completed successfully on commit [`d0d630de914b451cb7d4e112f9fc7b619bbd40ea`](https://github.com/nikaBakradze/MADADA/commit/d0d630de914b451cb7d4e112f9fc7b619bbd40ea): [run summary](https://github.com/nikaBakradze/MADADA/actions/runs/50880590931) · [Validate job](https://github.com/nikaBakradze/MADADA/actions/runs/50880590931/job/157050860310) (33 seconds). This confirms that PR revision only. The post-merge push run on `develop` and required-check activation and testing remain pending. See [docs/ci.md](docs/ci.md) for workflow details and the remaining status-check steps.
 
 ## Browser and server checks
 
@@ -120,4 +120,4 @@ Both developers review each other's changes. Follow [AGENTS.md](AGENTS.md) for b
 
 ## Not included in this phase
 
-The Tbilisi world, production UI, gameplay, player movement, production multiplayer synchronization, Supabase configuration, database migrations, external assets, Git LFS, deployments, and GitHub Actions are future work. CI is reserved for P1.9.
+The Tbilisi world, production UI, gameplay, player movement, production multiplayer synchronization, Supabase configuration, database migrations, external assets, Git LFS, and deployments are future work. P1.9 CI is implemented; post-merge verification on `develop` and required-check activation and testing remain pending.
