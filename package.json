@@ -1,0 +1,46 @@
+{
+  "name": "madada",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@12.0.1",
+  "engines": {
+    "node": "24.16.x",
+    "npm": "12.0.x"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "predev": "npm run build --workspace @madada/shared",
+    "dev": "concurrently --kill-others --success first --names client,server \"npm run dev --workspace @madada/client\" \"npm run dev --workspace @madada/server\"",
+    "dev:client": "npm run build --workspace @madada/shared && npm run dev --workspace @madada/client",
+    "dev:server": "npm run build --workspace @madada/shared && npm run dev --workspace @madada/server",
+    "build": "npm run build --workspace @madada/shared && npm run build --workspace @madada/server && npm run build --workspace @madada/client",
+    "pretypecheck": "npm run build --workspace @madada/shared",
+    "typecheck": "npm run typecheck --workspace @madada/shared && npm run typecheck --workspace @madada/server && npm run typecheck --workspace @madada/client",
+    "lint": "eslint . --ext .js,.mjs,.cjs,.ts,.tsx --max-warnings 0",
+    "format:check": "prettier --check .",
+    "pretest": "npm run build --workspace @madada/shared",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.13.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "concurrently": "10.1.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
